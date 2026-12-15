@@ -1,0 +1,145 @@
+@import "tailwindcss";
+@import "./editor.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Design tokens. Components use these through the Tailwind theme below. */
+:root {
+  --bg: #ffffff;
+  --bg-sidebar: #f8f8f7;
+  --bg-hover: rgba(55, 53, 47, 0.06);
+  --bg-active: rgba(55, 53, 47, 0.09);
+  --bg-elevated: #ffffff;
+  --bg-inset: #f4f4f3;
+  --fg: #2f2e2b;
+  --fg-muted: #7a7974;
+  --fg-faint: #a6a5a0;
+  --border: #ececea;
+  --border-strong: #dcdcd9;
+  --accent: #2b7de9;
+  --accent-soft: rgba(43, 125, 233, 0.12);
+  --danger: #e03e3e;
+  --highlight: rgba(255, 212, 0, 0.42);
+  --highlight-active: rgba(255, 150, 0, 0.6);
+  --shadow: 0 1px 2px rgba(15, 15, 15, 0.04), 0 8px 24px rgba(15, 15, 15, 0.1), 0 0 0 1px rgba(15, 15, 15, 0.05);
+  --font-scale: 1;
+  --selection: rgba(35, 131, 226, 0.26);
+  /* The traffic lights don't scale with page zoom, so the title bar compensates. */
+  --ui-zoom: 1;
+  --titlebar-h: calc(46px / var(--ui-zoom));
+  --traffic-w: calc(78px / var(--ui-zoom));
+  color-scheme: light;
+}
+
+/* Full screen hides the traffic lights: give their room back to the content. */
+html[data-fullscreen] {
+  --titlebar-h: 38px;
+  --traffic-w: 8px;
+}
+
+.dark {
+  --bg: #191919;
+  --bg-sidebar: #1f1f1f;
+  --bg-hover: rgba(255, 255, 255, 0.055);
+  --bg-active: rgba(255, 255, 255, 0.085);
+  --bg-elevated: #252525;
+  --bg-inset: #222222;
+  --fg: #e6e5e3;
+  --fg-muted: #9b9a97;
+  --fg-faint: #6b6a67;
+  --border: #2a2a2a;
+  --border-strong: #363636;
+  --accent: #5aa2f5;
+  --accent-soft: rgba(90, 162, 245, 0.16);
+  --danger: #ff6b6b;
+  --highlight: rgba(255, 212, 0, 0.28);
+  --highlight-active: rgba(255, 150, 0, 0.5);
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 12px 32px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.06);
+  --selection: rgba(64, 140, 230, 0.4);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-sidebar: var(--bg-sidebar);
+  --color-hover: var(--bg-hover);
+  --color-active: var(--bg-active);
+  --color-elevated: var(--bg-elevated);
+  --color-inset: var(--bg-inset);
+  --color-fg: var(--fg);
+  --color-muted: var(--fg-muted);
+  --color-faint: var(--fg-faint);
+  --color-line: var(--border);
+  --color-line-strong: var(--border-strong);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-danger: var(--danger);
+  --shadow-pop: var(--shadow);
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Helvetica Neue", sans-serif;
+  --font-mono: "SF Mono", ui-monospace, "JetBrains Mono", Menlo, monospace;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: default;
+}
+
+/* Text the user works with stays selectable. */
+input,
+textarea,
+[contenteditable="true"],
+.cm-editor,
+.selectable {
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+::selection {
+  background: var(--selection);
+}
+
+button {
+  cursor: default;
+}
+
+/* Thin, quiet scrollbars. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(-4px) scale(0.985); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.animate-pop {
+  animation: fade-in 120ms ease-out;
+}
+
+.animate-fade {
+  animation: fade 160ms ease-out;
+}
+
+.drag-region {
+  -webkit-app-region: drag;
+}

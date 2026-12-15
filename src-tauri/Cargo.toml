@@ -1,0 +1,43 @@
+[package]
+name = "mdexplorer"
+version = "0.1.0"
+description = "A markdown-first file explorer and second brain for macOS"
+edition = "2021"
+rust-version = "1.93"
+
+[lib]
+name = "mdexplorer_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["protocol-asset"] }
+tauri-plugin-dialog = "2"
+tauri-plugin-opener = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+tokio = { version = "1", features = ["sync", "time", "rt", "macros"] }
+reqwest = { version = "0.12", default-features = false, features = ["json", "stream", "rustls-tls"] }
+futures-util = "0.3"
+notify = "8"
+ignore = "0.4"
+trash = "5"
+nucleo-matcher = "0.3"
+dirs = "6"
+cpal = "0.15"
+transcribe-cpp = "0.6.0"
+log = "0.4"
+
+[profile.release]
+codegen-units = 1
+lto = "thin"
+opt-level = 3
+strip = true
+
+# Stripping proc-macro dylibs breaks them on recent macOS ("mis-aligned LINKEDIT"):
+# strip only the app itself.
+[profile.release.build-override]
+strip = false

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#34343a"/>
+      <stop offset="1" stop-color="#111114"/>
+    </linearGradient>
+    <linearGradient id="page" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#e9e9ee"/>
+    </linearGradient>
+    <linearGradient id="accent" gradientUnits="userSpaceOnUse" x1="554" y1="470" x2="662" y2="640">
+      <stop offset="0" stop-color="#5aa2f5"/>
+      <stop offset="1" stop-color="#8b5cf6"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="14" stdDeviation="18" flood-color="#000" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+  <!-- macOS squircle on the standard 824px grid -->
+  <rect x="100" y="100" width="824" height="824" rx="185" fill="url(#bg)"/>
+  <rect x="100.5" y="100.5" width="823" height="823" rx="185" fill="none" stroke="#ffffff" stroke-opacity="0.08" stroke-width="2"/>
+  <!-- note page -->
+  <g filter="url(#shadow)">
+    <path d="M300 236 h300 l124 124 v400 a40 40 0 0 1 -40 40 h-384 a40 40 0 0 1 -40 -40 v-484 a40 40 0 0 1 40 -40 z" fill="url(#page)"/>
+    <path d="M600 236 v84 a40 40 0 0 0 40 40 h84 z" fill="#d4d4dc"/>
+  </g>
+  <!-- markdown mark: M and down arrow -->
+  <g fill="none" stroke="#1c1c22" stroke-width="44" stroke-linecap="round" stroke-linejoin="round">
+    <polyline points="336,640 336,470 410,560 484,470 484,640"/>
+  </g>
+  <g stroke="url(#accent)" stroke-width="44" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <line x1="608" y1="470" x2="608" y2="630"/>
+    <polyline points="554,580 608,636 662,580"/>
+  </g>
+</svg>

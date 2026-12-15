@@ -1,0 +1,17 @@
+#!/bin/sh
+# mdeditor — open a folder or file in MDExplorer.
+#   mdeditor            opens the current folder
+#   mdeditor ./notes    opens ./notes
+#   mdeditor todo.md    opens todo.md inside its folder
+set -e
+target="${1:-.}"
+if [ ! -e "$target" ]; then
+  echo "mdeditor: no such file or folder: $target" >&2
+  exit 1
+fi
+if [ -d "$target" ]; then
+  abs="$(cd "$target" && pwd -P)"
+else
+  abs="$(cd "$(dirname "$target")" && pwd -P)/$(basename "$target")"
+fi
+exec open -b com.mdexplorer.app "$abs"
